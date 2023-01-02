@@ -39,8 +39,8 @@ struct connfem_epaelna_subsys_cb cfm_wf_epaelna_cb = {
 static struct connfem_epaelna_flags_wifi wf_epaelna_flags;
 
 static struct connfem_epaelna_flag_tbl_entry wf_epaelna_flags_map[] = {
-	{"open-loop",	&wf_epaelna_flags.open_loop},
-	{"laa",		&wf_epaelna_flags.laa},
+	{"open-loop",	(unsigned char*)&wf_epaelna_flags.open_loop},
+	{"laa",		(unsigned char*)&wf_epaelna_flags.laa},
 	{NULL, NULL}
 };
 
