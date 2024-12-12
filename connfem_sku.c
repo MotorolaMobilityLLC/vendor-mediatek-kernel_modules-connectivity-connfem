@@ -731,7 +731,9 @@ static int cfm_sku_fem_state_populate(struct device_node *np,
 {
 	int err = 0;
 	unsigned int value = 0;
+#if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
 	const __be32 *p;
+#endif
 	struct property *prop;
 	unsigned int bk_cnt = 0;
 
@@ -759,13 +761,16 @@ static int cfm_sku_fem_state_populate(struct device_node *np,
 		goto dt_fem_states_err;
 	}
 
+#if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
 	of_property_for_each_u32(np, CFM_DT_PROP_STATES, prop, p, value) {
 		if (!p) {
 			pr_info("Error when iterating property '%s'",
 				CFM_DT_PROP_STATES);
 			goto dt_fem_states_err;
 		}
-
+#else
+	of_property_for_each_u32(np, CFM_DT_PROP_STATES, value) {
+#endif
 		cat->op[cat->op_count] = value;
 		cat->op_count++;
 	}
@@ -791,7 +796,9 @@ int cfm_sku_fem_ctrl_pin_populate(struct device_node *np,
 		struct connfem_sku_fem_ctrlpin *ctrl_pin)
 {
 	unsigned int value = 0;
+#if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
 	const __be32 *p;
+#endif
 	struct property *prop;
 	unsigned int bk_cnt = 0;
 
@@ -808,6 +815,7 @@ int cfm_sku_fem_ctrl_pin_populate(struct device_node *np,
 	}
 
 	/* Iterate pins elements and populate */
+#if (KERNEL_VERSION(6, 11, 0) > LINUX_VERSION_CODE)
 	of_property_for_each_u32(np, CFM_DT_PROP_PINS, prop, p, value) {
 		if (!p) {
 			pr_info("Error when iterating property '%s', "
@@ -816,7 +824,9 @@ int cfm_sku_fem_ctrl_pin_populate(struct device_node *np,
 				ctrl_pin->count);
 			goto dt_fem_ctrl_pin_err;
 		}
-
+#else
+	of_property_for_each_u32(np, CFM_DT_PROP_PINS, value) {
+#endif
 		if (ctrl_pin->count >= CONNFEM_FEM_PIN_COUNT) {
 			pr_info("Over max supportable number %d of %s",
 				CONNFEM_FEM_PIN_COUNT,
