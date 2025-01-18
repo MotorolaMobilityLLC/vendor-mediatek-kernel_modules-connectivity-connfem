@@ -1,3 +1,6 @@
+# Makefile.x86: Makefile for Linux PC
+export CFG_CONNFEM_PLAT=x86
+
 LINUX_SRC=/lib/modules/$(shell uname -r)/build
 
 PWD=$(shell pwd)
